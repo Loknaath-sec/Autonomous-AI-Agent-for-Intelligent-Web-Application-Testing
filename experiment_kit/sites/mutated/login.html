@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Login</title>
+<style>
+body { font-family: Arial, sans-serif; margin: 0; background: #f8fafc; color: #0f172a; }
+nav { display: flex; justify-content: space-between; padding: 20px 40px; background: #0f172a; color: white; }
+nav a { color: white; margin: 0 10px; text-decoration: none; }
+.container { max-width: 1000px; margin: 30px auto; padding: 24px; background: white; border-radius: 12px; }
+.cta-x2 { display: inline-block; background: #06b6d4; color: black; padding: 10px 18px; border-radius: 8px; border: none; text-decoration: none; cursor: pointer; }
+.cta-x2.alt-x2 { background: #e2e8f0; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.tile-x2 { border: 1px solid #e2e8f0; padding: 20px; border-radius: 10px; }
+.status { min-height: 20px; color: #b91c1c; }
+.ok { color: #166534; }
+form { display: grid; gap: 12px; max-width: 420px; }
+input, textarea { padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; }
+</style>
+</head>
+<body>
+<nav>
+  <div><strong>DemoStore</strong></div>
+  <div>
+    <a href="contact.html" data-gt="nav-contact">Contact</a>
+    <a href="cart.html" data-gt="nav-cart">Cart</a>
+    <a href="products.html" data-gt="nav-products">Products</a>
+    <a href="login.html" data-gt="nav-login">Login</a>
+    <a href="index.html" data-gt="nav-home">Home</a>
+  </div>
+</nav>
+<div class="container">
+
+<h1>Login</h1>
+<form id="auth-form">
+  <label><div>Email</div><div class="field-x2"><input id="user-mail" placeholder="name@domain.com" data-gt="login-email"  type="email" /></div></label>
+  <label><div>Password</div><div class="field-x2"><input id="user-secret" placeholder="Password" data-gt="login-password"  type="password" /></div></label>
+  <span class="wrap-x2"><span><button id="signin-action" class="cta-x2" type="submit" data-gt="login-submit">Login</button></span></span>
+  <div id="login-feedback" class="status" role="alert"></div>
+</form>
+</div>
+<script>
+
+const form = document.getElementById('auth-form');
+const message = document.getElementById('login-feedback');
+form.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const email = document.getElementById('user-mail').value.trim();
+  const password = document.getElementById('user-secret').value;
+  if (!email || !password) {
+    message.textContent = 'Please enter both email and password.'; /*F5*/
+    return;
+  }
+  if (email === 'user@example.com' && password === 'secret123') {
+    window.location.href = 'products.html?login=ok';
+    return;
+  }
+  message.textContent = 'Invalid email or password. Please try again.'; /*F4*/
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Autonomous Web Testing - Experiment Report</title>
+  <style>
+    body { font-family: Inter, system-ui, -apple-system, sans-serif; background: #0b1120; color: #e2e8f0; margin: 0; padding: 24px; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .header { background: #1e293b; padding: 24px; border-radius: 12px; margin-bottom: 24px; border: 1px solid #334155; }
+    h1 { margin: 0 0 8px 0; font-size: 24px; color: #38bdf8; }
+    .meta-line { font-size: 14px; color: #94a3b8; }
+    .section { background: #1e293b; padding: 24px; border-radius: 12px; margin-bottom: 24px; border: 1px solid #334155; }
+    h2 { margin-top: 0; font-size: 18px; color: #f1f5f9; border-bottom: 1px solid #334155; padding-bottom: 8px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid #334155; font-size: 14px; }
+    th { background: #0f172a; color: #38bdf8; text-transform: uppercase; font-size: 12px; letter-spacing: 0.5px; }
+    tr:hover { background: rgba(255,255,255,0.02); }
+    .figures-row { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 16px; }
+    .fig-box { flex: 1; min-width: 320px; background: #0f172a; padding: 12px; border-radius: 8px; border: 1px solid #334155; text-align: center; }
+    .fig-box img { max-width: 100%; height: auto; border-radius: 4px; }
+    .fig-box p { font-size: 13px; color: #94a3b8; margin: 8px 0 0 0; }
+    .screenshot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 18px; margin-top: 16px; }
+    .shot-card { background: #0f172a; border-radius: 8px; overflow: hidden; border: 1px solid #334155; display: flex; flex-direction: column; }
+    .shot-card img { width: 100%; height: 200px; object-fit: cover; object-position: top; border-bottom: 1px solid #334155; transition: transform 0.2s; }
+    .shot-card img:hover { opacity: 0.9; }
+    .shot-info { padding: 14px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+    .badge { display: inline-block; padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; text-transform: uppercase; }
+    .badge-task { background: #0369a1; color: #e0f2fe; }
+    .badge-cfg { background: #475569; color: #f8fafc; }
+    .badge-verdict { background: #dc2626; color: #fee2e2; }
+    .shot-error { font-size: 13px; color: #cbd5e1; margin: 6px 0 0 0; }
+    .empty-msg { color: #94a3b8; font-style: italic; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>Autonomous Multi-Agent Web Testing — Benchmark Report</h1>
+    <div class="meta-line"><b>Provider:</b> openai (openai/gpt-4o-mini) | <b>Repetitions:</b> 1 | <b>Completed:</b> 2026-10-27T18:34:53</div>
+  </div>
+
+  <div class="section">
+    <h2>Table 3: Ablation Study Comparison</h2>
+    <table>
+      <thead>
+        <tr><th>Metric</th><th>Scripted</th><th>LLM single</th><th>No verifier</th><th>Proposed</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><b>Task success rate</b></td><td>0.64</td><td>0.84</td><td>0.96</td><td>0.84</td></tr><tr><td><b>Defect precision</b></td><td>0.36</td><td>0.33</td><td>0.67</td><td>1.00</td></tr><tr><td><b>Defect recall</b></td><td>1.00</td><td>0.40</td><td>0.40</td><td>0.40</td></tr><tr><td><b>False-positive rate (lower is better)</b></td><td>0.64</td><td>0.67</td><td>0.33</td><td>0.00</td></tr><tr><td><b>Selector recovery rate</b></td><td>0.00</td><td>--</td><td>0.90</td><td>0.79</td></tr><tr><td><b>LLM calls</b></td><td>0</td><td>210</td><td>151</td><td>240</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section"><h2>Publication Figures</h2><div class="figures-row"><div class="fig-box"><img src="fig2_fpr_recovery.png" alt="Fig 2: FPR and Recovery Rate"/><p>Fig. 2: False-positive rate and selector recovery rate</p></div><div class="fig-box"><img src="fig3_threshold.png" alt="Fig 3: Healing Threshold"/><p>Fig. 3: Selector healing threshold sweep</p></div></div></div>
+
+  <div class="section">
+    <h2>Captured Defect Screenshots & Visual Evidence</h2>
+    <div class="screenshot-grid">
+            <div class="shot-card">
+              <a href="screenshots/rep1_scripted_faulty_T2_defect.png" target="_blank">
+                <img src="screenshots/rep1_scripted_faulty_T2_defect.png" alt="Defect screenshot T2" loading="lazy"/>
+              </a>
+              <div class="shot-info">
+                <span class="badge badge-task">T2 (faulty)</span>
+                <span class="badge badge-cfg">Scripted</span>
+                <span class="badge badge-verdict">ASSERTION_FAILED</span>
+                <p class="shot-error">Defect detected during execution</p>
+              </div>
+            </div>
+            
+            <div class="shot-card">
+              <a href="screenshots/rep1_scripted_faulty_T3_defect.png" target="_blank">
+                <img src="screenshots/rep1_scripted_faulty_T3_defect.png" alt="Defect screenshot T3" loading="lazy"/>
+              </a>
+              <div class="shot-info">
+                <span class="badge badge-task">T3 (faulty)</span>
+                <span class="badge badge-cfg">Scripted</span>
+                <span class="badge badge-verdict">ASSERTION_FAILED</span>
+                <p class="shot-error">Defect detected during execution</p>
+              </div>
+            </div>
+            
+            <div class="shot-card">
+              <a href="screenshots/rep1_scripted_faulty_T4_defect.png" target="_blank">
+                <img src="screenshots/rep1_scripted_faulty_T4_defect.png" alt="Defect screenshot T4" loading="lazy"/>
+              </a>
+              <div class="shot-info">
+                <span class="badge badge-task">T4 (faulty)</span>
+                <span class="badge badge-cfg">Scripted</span>
+                <span class="badge badge-verdict">SELECTOR_NOT_FOUND</span>
+                <p class="shot-error">Defect detected during execution</p>
+              </div>
+            </div>
+            
+            <div class="shot-card">
+              <a href="screenshots/rep1_scripted_faulty_T7_defect.png" target="_blank">
+                <img src="screenshots/rep1_scripted_faulty_T7_defect.png" alt="Defect screenshot T7" loading="lazy"/>
+              </a>
+              <div class="shot-info">
+                <span class="badge badge-task">T7 (faulty)</span>
+                <span class="badge badge-cfg">Scripted</span>
+                <span class="badge badge-verdict">ASSERTION_FAILED</span>
+                <p class="shot-error">Defect detected during execution</p>
+              </div>
+            </div>
+            
+            <div class="shot-card">
+              <a href="screenshots/rep1_scripted_faulty_T9_defect.png" target="_blank">
+                <img src="screenshots/rep1_scripted_faulty_T9_defect.png" alt="Defect screenshot T9" loading="lazy"/>
+              </a>
+              <div class="shot-info">
+                <span class="badge badge-task">T9 (faulty)</span>
+                <span class="badge badge-cfg">Scripted</span>
+                <span class="badge badge-verdict">ASSERTION_FAILED</span>
+                <p class="shot-error">Defect detected during execution</p>
+              </div>
+            </div>
+            
+            <div class="shot-card">
+              <a href="screenshots/rep1_scripted_mutated_T1_defect.png" target="_blank">
+                <img src="screenshots/rep1_scripted_mutated_T1_defect.png" alt="Defect screenshot T1" loading="lazy"/>
+              </a>
+              <div class="shot-info">
+                <span class="badge badge-task">T1 (mutated)</span>
+                <span class="badge badge-cfg">Scripted</span>
+                <span class="badge badge-verdict">SELECTOR_NOT_FOUND</span>
+                <p class="shot-error">Defect detected during execution</p>
+              </div>
+            </div>
+            
+            <div class="shot-card">
+              <a href="screenshots/rep1_scripted_mutated_T2_defect.png" target="_blank">
+                <img src="screenshots/rep1_scripted_mutated_T2_defect.png" alt="Defect screenshot T2" loading="lazy"/>
+              </a>
+              <div class="shot-info">
+                <span class="badge badge-task">T2 (mutated)</span>
+                <span class="badge badge-cfg">Scripted</span>
+                <span class="badge badge-verdict">SELECTOR_NOT_FOUND</span>
+                <p class="shot-error">Defect detected during execution</p>
+              </div>
+            </div>
+            
+            <div class="shot-card">
+              <a href="screenshots/rep1_scripted_mutated_T3_defect.png" target="_blank">
+                <img src="screenshots/rep1_scripted_mutated_T3_defect.png" alt="Defect screenshot T3" loading="lazy"/>
+              </a>
+              <div class="shot-info">
+                <span class="badge badge-task">T3 (mutated)</span>
+                <span class="badge badge-cfg">Scripted</span>
+                <span class="badge badge-verdict">SELECTOR_NOT_FOUND</span>
+                <p class="shot-error">Defect detected during execution</p>
+              </div>
+            </div>
+            
+            <div class="shot-card">
+              <a href="screenshots/rep1_scripted_mutated_T5_defect.png" target="_blank">
+                <img src="screenshots/rep1_scripted_mutated_T5_defect.png" alt="Defect screenshot T5" loading="lazy"/>
+              </a>
+              <div class="shot-info">
+                <span class="badge badge-task">T5 (mutated)</span>
+                <span class="badge badge-cfg">Scripted</span>
+                <span class="badge badge-verdict">SELECTOR_NOT_FOUND</span>
+                <p class="shot-error">Defect detected during execution</p>
+              </div>
+            </div>
+            
+            <div class="shot-card">
+              <a href="screenshots/rep1_scripted_mutated_T6_defect.png" target="_blank">
+                <img src="screenshots/rep1_scripted_mutated_T6_defect.png" alt="Defect screenshot T6" loading="lazy"/>
+              </a>
+              <div class="shot-info">
+                <span class="badge badge-task">T6 (mutated)</span>
+                <span class="badge badge-cfg">Scripted</span>
+                <span class="badge badge-verdict">SELECTOR_NOT_FOUND</span>
+                <p class="shot-error">Defect detected during execution</p>
+              </div>
+            </div>
+            
+            <div class="shot-card">
+              <a href="screenshots/rep1_scripted_mutated_T7_defect.png" target="_blank">
+                <img src="screenshots/rep1_scripted_mutated_T7_defect.png" alt="Defect screenshot T7" loading="lazy"/>
+              </a>
+              <div class="shot-info">
+                <span class="badge badge-task">T7 (mutated)</span>
+                <span class="badge badge-cfg">Scripted</span>
+                <span class="badge badge-verdict">SELECTOR_NOT_FOUND</span>
+                <p class="shot-error">Defect detected during execution</p>
+              </div>
+            </div>
+            
+            <div class="shot-card">
+              <a href="screenshots/rep1_scripted_mutated_T8_defect.png" target="_blank">
+                <img src="screenshots/rep1_scripted_mutated_T8_defect.png" alt="Defect screenshot T8" loading="lazy"/>
+              </a>
+              <div class="shot-info">
+                <span class="badge badge-task">T8 (mutated)</span>
+                <span class="badge badge-cfg">Scripted</span>
+                <span class="badge badge-verdict">SELECTOR_NOT_FOUND</span>
+                <p class="shot-error">Defect detected during execution</p>
+              </div>
+            </div>
+            
+            <div class="shot-card">
+              <a href="screenshots/rep1_scripted_mutated_T9_defect.png" target="_blank">
+                <img src="screenshots/rep1_scripted_mutated_T9_defect.png" alt="Defect screenshot T9" loading="lazy"/>
+              </a>
+              <div class="shot-info">
+                <span class="badge badge-task">T9 (mutated)</span>
+                <span class="badge badge-cfg">Scripted</span>
+                <span class="badge badge-verdict">SELECTOR_NOT_FOUND</span>
+                <p class="shot-error">Defect detected during execution</p>
+              </div>
+            </div>
+            
+            <div class="shot-card">
+              <a href="screenshots/rep1_scripted_mutated_T10_defect.png" target="_blank">
+                <img src="screenshots/rep1_scripted_mutated_T10_defect.png" alt="Defect screenshot T10" loading="lazy"/>
+              </a>
+              <div class="shot-info">
+                <span class="badge badge-task">T10 (mutated)</span>
+                <span class="badge badge-cfg">Scripted</span>
+                <span class="badge badge-verdict">SELECTOR_NOT_FOUND</span>
+                <p class="shot-error">Defect detected during execution</p>
+              </div>
+            </div>
+            
+            <div class="shot-card">
+              <a href="screenshots/rep1_single_clean_T3_defect.png" target="_blank">
+                <img src="screenshots/rep1_single_clean_T3_defect.png" alt="Defect screenshot T3" loading="lazy"/>
+              </a>
+              <div class="shot-info">
+                <span class="badge badge-task">T3 (clean)</span>
+                <span class="badge badge-cfg">LLM single</span>
+                <span class="badge badge-verdict">STEP_BUDGET</span>
+                <p class="shot-error">Defect detected during execution</p>
+              </div>
+            </div>
+            
+            <div class="shot-card">
+              <a href="screenshots/rep1_single_clean_T9_defect.png" target="_blank">
+                <img src="screenshots/rep1_single_clean_T9_defect.png" alt="Defect screenshot T9" loading="lazy"/>
+              </a>
+              <div class="shot-info">
+                <span class="badge badge-task">T9 (clean)</span>
+                <span class="badge badge-cfg">LLM single</span>
+                <span class="badge badge-verdict">STEP_BUDGET</span>
+                <p class="shot-error">Defect detected during execution</p>
+              </div>
+            </div>
+            
+            <div class="shot-card">
+              <a href="screenshots/rep1_single_faulty_T3_defect.png" target="_blank">
+                <img src="screenshots/rep1_single_faulty_T3_defect.png" alt="Defect screenshot T3" loading="lazy"/>
+              </a>
+              <div class="shot-info">
+                <span class="badge badge-task">T3 (faulty)</span>
+                <span class="badge badge-cfg">LLM single</span>
+                <span class="badge badge-verdict">STEP_BUDGET</span>
+                <p class="shot-error">Defect detected during execution</p>
+              </div>
+            </div>
+            
+            <div class="shot-card">
+              <a href="screenshots/rep1_single_faulty_T9_defect.png" target="_blank">
+                <img src="screenshots/rep1_single_faulty_T9_defect.png" alt="Defect screenshot T9" loading="lazy"/>
+              </a>
+              <div class="shot-info">
+                <span class="badge badge-task">T9 (faulty)</span>
+                <span class="badge badge-cfg">LLM single</span>
+                <span class="badge badge-verdict">STEP_BUDGET</span>
+                <p class="shot-error">Defect detected during execution</p>
+              </div>
+            </div>
+            
+            <div class="shot-card">
+              <a href="screenshots/rep1_single_mutated_T3_defect.png" target="_blank">
+                <img src="screenshots/rep1_single_mutated_T3_defect.png" alt="Defect screenshot T3" loading="lazy"/>
+              </a>
+              <div class="shot-info">
+                <span class="badge badge-task">T3 (mutated)</span>
+                <span class="badge badge-cfg">LLM single</span>
+                <span class="badge badge-verdict">STEP_BUDGET</span>
+                <p class="shot-error">Defect detected during execution</p>
+              </div>
+            </div>
+            
+            <div class="shot-card">
+              <a href="screenshots/rep1_single_mutated_T9_defect.png" target="_blank">
+                <img src="screenshots/rep1_single_mutated_T9_defect.png" alt="Defect screenshot T9" loading="lazy"/>
+              </a>
+              <div class="shot-info">
+                <span class="badge badge-task">T9 (mutated)</span>
+                <span class="badge badge-cfg">LLM single</span>
+                <span class="badge badge-verdict">STEP_BUDGET</span>
+                <p class="shot-error">Defect detected during execution</p>
+              </div>
+            </div>
+            
+            <div class="shot-card">
+              <a href="screenshots/rep1_no_verifier_clean_T9_defect.png" target="_blank">
+                <img src="screenshots/rep1_no_verifier_clean_T9_defect.png" alt="Defect screenshot T9" loading="lazy"/>
+              </a>
+              <div class="shot-info">
+                <span class="badge badge-task">T9 (clean)</span>
+                <span class="badge badge-cfg">No verifier</span>
+                <span class="badge badge-verdict">STEP_BUDGET</span>
+                <p class="shot-error">T9: application behaviour does not match the expected result</p>
+              </div>
+            </div>
+            
+            <div class="shot-card">
+              <a href="screenshots/rep1_no_verifier_faulty_T3_defect.png" target="_blank">
+                <img src="screenshots/rep1_no_verifier_faulty_T3_defect.png" alt="Defect screenshot T3" loading="lazy"/>
+              </a>
+              <div class="shot-info">
+                <span class="badge badge-task">T3 (faulty)</span>
+                <span class="badge badge-cfg">No verifier</span>
+                <span class="badge badge-verdict">STEP_BUDGET</span>
+                <p class="shot-error">T3: application behaviour does not match the expected result</p>
+              </div>
+            </div>
+            
+            <div class="shot-card">
+              <a href="screenshots/rep1_no_verifier_faulty_T9_defect.png" target="_blank">
+                <img src="screenshots/rep1_no_verifier_faulty_T9_defect.png" alt="Defect screenshot T9" loading="lazy"/>
+              </a>
+              <div class="shot-info">
+                <span class="badge badge-task">T9 (faulty)</span>
+                <span class="badge badge-cfg">No verifier</span>
+                <span class="badge badge-verdict">STEP_BUDGET</span>
+                <p class="shot-error">T9: application behaviour does not match the expected result</p>
+              </div>
+            </div>
+            
+            <div class="shot-card">
+              <a href="screenshots/rep1_full_faulty_T2_defect.png" target="_blank">
+                <img src="screenshots/rep1_full_faulty_T2_defect.png" alt="Defect screenshot T2" loading="lazy"/>
+              </a>
+              <div class="shot-info">
+                <span class="badge badge-task">T2 (faulty)</span>
+                <span class="badge badge-cfg">Proposed</span>
+                <span class="badge badge-verdict">WEBSITE_DEFECT</span>
+                <p class="shot-error">T2: application behaviour does not match the expected result</p>
+              </div>
+            </div>
+            
+            <div class="shot-card">
+              <a href="screenshots/rep1_full_faulty_T7_defect.png" target="_blank">
+                <img src="screenshots/rep1_full_faulty_T7_defect.png" alt="Defect screenshot T7" loading="lazy"/>
+              </a>
+              <div class="shot-info">
+                <span class="badge badge-task">T7 (faulty)</span>
+                <span class="badge badge-cfg">Proposed</span>
+                <span class="badge badge-verdict">WEBSITE_DEFECT</span>
+                <p class="shot-error">T7: application behaviour does not match the expected result</p>
+              </div>
+            </div>
+            </div>
+  </div>
+</div>
+</body>
+</html>

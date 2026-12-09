@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Product details - Laptop Pro</title>
+<style>
+body { font-family: Arial, sans-serif; margin: 0; background: #f8fafc; color: #0f172a; }
+nav { display: flex; justify-content: space-between; padding: 20px 40px; background: #0f172a; color: white; }
+nav a { color: white; margin: 0 10px; text-decoration: none; }
+.container { max-width: 1000px; margin: 30px auto; padding: 24px; background: white; border-radius: 12px; }
+.cta-x2 { display: inline-block; background: #06b6d4; color: black; padding: 10px 18px; border-radius: 8px; border: none; text-decoration: none; cursor: pointer; }
+.cta-x2.alt-x2 { background: #e2e8f0; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.tile-x2 { border: 1px solid #e2e8f0; padding: 20px; border-radius: 10px; }
+.status { min-height: 20px; color: #b91c1c; }
+.ok { color: #166534; }
+form { display: grid; gap: 12px; max-width: 420px; }
+input, textarea { padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; }
+</style>
+</head>
+<body>
+<nav>
+  <div><strong>DemoStore</strong></div>
+  <div>
+    <a href="contact.html" data-gt="nav-contact">Contact</a>
+    <a href="cart.html" data-gt="nav-cart">Cart</a>
+    <a href="products.html" data-gt="nav-products">Products</a>
+    <a href="login.html" data-gt="nav-login">Login</a>
+    <a href="index.html" data-gt="nav-home">Home</a>
+  </div>
+</nav>
+<div class="container">
+
+<p>Product / Laptop Pro</p>
+<h1>Laptop Pro</h1>
+<p>Powerful laptop for research, coding, and productivity.</p>
+<p><strong>$1299</strong></p>
+<span class="wrap-x2"><span><button id="basket-add" class="cta-x2" data-gt="add-cart">Add to cart</button></span></span>
+<a class="cta-x2 alt-x2" href="cart.html" data-gt="details-go-cart">Go to cart</a>
+<p id="basket-count">Cart count: 0</p>
+</div>
+<script>
+
+const show = () => { document.getElementById('basket-count').textContent = `Cart count: ${localStorage.getItem('cart-count') || '0'}`; };
+show();
+document.getElementById('basket-add').addEventListener('click', () => {
+  const next = Number(localStorage.getItem('cart-count') || '0') + 1;
+  localStorage.setItem('cart-count', String(next));
+  show();
+});
+</script>
+</body>
+</html>

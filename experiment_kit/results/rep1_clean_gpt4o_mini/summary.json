@@ -1,0 +1,646 @@
+{
+  "meta": {
+    "kit_version": "1.0",
+    "started": "2026-10-27T17:09:02",
+    "provider": "openai",
+    "model": "openai/gpt-4o-mini",
+    "reps": 1,
+    "configs": [
+      "scripted",
+      "single",
+      "no_verifier",
+      "full"
+    ],
+    "tasks": [
+      "T1",
+      "T2",
+      "T3",
+      "T4",
+      "T5",
+      "T6",
+      "T7",
+      "T8",
+      "T9",
+      "T10"
+    ],
+    "tau": 0.85,
+    "max_steps": 20,
+    "heal_weights": {
+      "role": 0.25,
+      "name": 0.3,
+      "text": 0.2,
+      "prox": 0.15,
+      "int": 0.1
+    },
+    "python": "3.10.0",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "NOTE": "real run (clean Repetition 1 extracted before Rep 2 OpenRouter 402 credit exhaustion)",
+    "finished": "2026-10-27T18:34:53",
+    "total_llm_calls": 601
+  },
+  "overall": {
+    "scripted": {
+      "task_runs": 30,
+      "task_success_rate": 0.64,
+      "defects_reported": 14,
+      "true_defects_reported": 5,
+      "defect_precision": 0.35714285714285715,
+      "defect_recall": 1.0,
+      "false_positive_rate": 0.6428571428571428,
+      "locator_failures": 10,
+      "selector_recovery_rate": 0.0,
+      "llm_calls": 0,
+      "mean_seconds_per_task": 0.8106666666666666
+    },
+    "single": {
+      "task_runs": 30,
+      "task_success_rate": 0.84,
+      "defects_reported": 6,
+      "true_defects_reported": 2,
+      "defect_precision": 0.3333333333333333,
+      "defect_recall": 0.4,
+      "false_positive_rate": 0.6666666666666667,
+      "locator_failures": 0,
+      "selector_recovery_rate": null,
+      "llm_calls": 210,
+      "mean_seconds_per_task": 25.400000000000002
+    },
+    "no_verifier": {
+      "task_runs": 30,
+      "task_success_rate": 0.96,
+      "defects_reported": 3,
+      "true_defects_reported": 2,
+      "defect_precision": 0.6666666666666666,
+      "defect_recall": 0.4,
+      "false_positive_rate": 0.33333333333333337,
+      "locator_failures": 21,
+      "selector_recovery_rate": 0.9047619047619048,
+      "llm_calls": 151,
+      "mean_seconds_per_task": 20.768666666666668
+    },
+    "full": {
+      "task_runs": 30,
+      "task_success_rate": 0.84,
+      "defects_reported": 2,
+      "true_defects_reported": 2,
+      "defect_precision": 1.0,
+      "defect_recall": 0.4,
+      "false_positive_rate": 0.0,
+      "locator_failures": 19,
+      "selector_recovery_rate": 0.7894736842105263,
+      "llm_calls": 240,
+      "mean_seconds_per_task": 32.966
+    }
+  },
+  "per_rep": {
+    "scripted": {
+      "1": {
+        "task_runs": 30,
+        "task_success_rate": 0.64,
+        "defects_reported": 14,
+        "true_defects_reported": 5,
+        "defect_precision": 0.35714285714285715,
+        "defect_recall": 1.0,
+        "false_positive_rate": 0.6428571428571428,
+        "locator_failures": 10,
+        "selector_recovery_rate": 0.0,
+        "llm_calls": 0,
+        "mean_seconds_per_task": 0.8106666666666666
+      }
+    },
+    "single": {
+      "1": {
+        "task_runs": 30,
+        "task_success_rate": 0.84,
+        "defects_reported": 6,
+        "true_defects_reported": 2,
+        "defect_precision": 0.3333333333333333,
+        "defect_recall": 0.4,
+        "false_positive_rate": 0.6666666666666667,
+        "locator_failures": 0,
+        "selector_recovery_rate": null,
+        "llm_calls": 210,
+        "mean_seconds_per_task": 25.400000000000002
+      }
+    },
+    "no_verifier": {
+      "1": {
+        "task_runs": 30,
+        "task_success_rate": 0.96,
+        "defects_reported": 3,
+        "true_defects_reported": 2,
+        "defect_precision": 0.6666666666666666,
+        "defect_recall": 0.4,
+        "false_positive_rate": 0.33333333333333337,
+        "locator_failures": 21,
+        "selector_recovery_rate": 0.9047619047619048,
+        "llm_calls": 151,
+        "mean_seconds_per_task": 20.768666666666668
+      }
+    },
+    "full": {
+      "1": {
+        "task_runs": 30,
+        "task_success_rate": 0.84,
+        "defects_reported": 2,
+        "true_defects_reported": 2,
+        "defect_precision": 1.0,
+        "defect_recall": 0.4,
+        "false_positive_rate": 0.0,
+        "locator_failures": 19,
+        "selector_recovery_rate": 0.7894736842105263,
+        "llm_calls": 240,
+        "mean_seconds_per_task": 32.966
+      }
+    }
+  },
+  "std_over_reps": {
+    "scripted": {
+      "task_success_rate": null,
+      "defect_precision": null,
+      "defect_recall": null,
+      "false_positive_rate": null,
+      "selector_recovery_rate": null
+    },
+    "single": {
+      "task_success_rate": null,
+      "defect_precision": null,
+      "defect_recall": null,
+      "false_positive_rate": null,
+      "selector_recovery_rate": null
+    },
+    "no_verifier": {
+      "task_success_rate": null,
+      "defect_precision": null,
+      "defect_recall": null,
+      "false_positive_rate": null,
+      "selector_recovery_rate": null
+    },
+    "full": {
+      "task_success_rate": null,
+      "defect_precision": null,
+      "defect_recall": null,
+      "false_positive_rate": null,
+      "selector_recovery_rate": null
+    }
+  },
+  "classification_counts": {
+    "scripted": {
+      "clean:PASS": 10,
+      "faulty:PASS": 5,
+      "faulty:ASSERTION_FAILED": 4,
+      "faulty:SELECTOR_NOT_FOUND": 1,
+      "mutated:SELECTOR_NOT_FOUND": 9,
+      "mutated:PASS": 1
+    },
+    "single": {
+      "clean:PASS": 8,
+      "clean:STEP_BUDGET": 2,
+      "faulty:PASS": 8,
+      "faulty:STEP_BUDGET": 2,
+      "mutated:PASS": 8,
+      "mutated:STEP_BUDGET": 2
+    },
+    "no_verifier": {
+      "clean:PASS": 9,
+      "clean:STEP_BUDGET": 1,
+      "faulty:PASS": 8,
+      "faulty:STEP_BUDGET": 2,
+      "mutated:PASS": 10
+    },
+    "full": {
+      "clean:PASS": 8,
+      "clean:TIMEOUT": 2,
+      "faulty:PASS": 6,
+      "faulty:WEBSITE_DEFECT": 2,
+      "faulty:TIMEOUT": 2,
+      "mutated:PASS": 8,
+      "mutated:TIMEOUT": 2
+    }
+  },
+  "per_task": {
+    "scripted": {
+      "T10@clean": {
+        "PASS": 1
+      },
+      "T10@faulty": {
+        "PASS": 1
+      },
+      "T10@mutated": {
+        "DEFECT": 1
+      },
+      "T1@clean": {
+        "PASS": 1
+      },
+      "T1@faulty": {
+        "PASS": 1
+      },
+      "T1@mutated": {
+        "DEFECT": 1
+      },
+      "T2@clean": {
+        "PASS": 1
+      },
+      "T2@faulty": {
+        "DEFECT": 1
+      },
+      "T2@mutated": {
+        "DEFECT": 1
+      },
+      "T3@clean": {
+        "PASS": 1
+      },
+      "T3@faulty": {
+        "DEFECT": 1
+      },
+      "T3@mutated": {
+        "DEFECT": 1
+      },
+      "T4@clean": {
+        "PASS": 1
+      },
+      "T4@faulty": {
+        "DEFECT": 1
+      },
+      "T4@mutated": {
+        "PASS": 1
+      },
+      "T5@clean": {
+        "PASS": 1
+      },
+      "T5@faulty": {
+        "PASS": 1
+      },
+      "T5@mutated": {
+        "DEFECT": 1
+      },
+      "T6@clean": {
+        "PASS": 1
+      },
+      "T6@faulty": {
+        "PASS": 1
+      },
+      "T6@mutated": {
+        "DEFECT": 1
+      },
+      "T7@clean": {
+        "PASS": 1
+      },
+      "T7@faulty": {
+        "DEFECT": 1
+      },
+      "T7@mutated": {
+        "DEFECT": 1
+      },
+      "T8@clean": {
+        "PASS": 1
+      },
+      "T8@faulty": {
+        "PASS": 1
+      },
+      "T8@mutated": {
+        "DEFECT": 1
+      },
+      "T9@clean": {
+        "PASS": 1
+      },
+      "T9@faulty": {
+        "DEFECT": 1
+      },
+      "T9@mutated": {
+        "DEFECT": 1
+      }
+    },
+    "single": {
+      "T10@clean": {
+        "PASS": 1
+      },
+      "T10@faulty": {
+        "PASS": 1
+      },
+      "T10@mutated": {
+        "PASS": 1
+      },
+      "T1@clean": {
+        "PASS": 1
+      },
+      "T1@faulty": {
+        "PASS": 1
+      },
+      "T1@mutated": {
+        "PASS": 1
+      },
+      "T2@clean": {
+        "PASS": 1
+      },
+      "T2@faulty": {
+        "PASS": 1
+      },
+      "T2@mutated": {
+        "PASS": 1
+      },
+      "T3@clean": {
+        "DEFECT": 1
+      },
+      "T3@faulty": {
+        "DEFECT": 1
+      },
+      "T3@mutated": {
+        "DEFECT": 1
+      },
+      "T4@clean": {
+        "PASS": 1
+      },
+      "T4@faulty": {
+        "PASS": 1
+      },
+      "T4@mutated": {
+        "PASS": 1
+      },
+      "T5@clean": {
+        "PASS": 1
+      },
+      "T5@faulty": {
+        "PASS": 1
+      },
+      "T5@mutated": {
+        "PASS": 1
+      },
+      "T6@clean": {
+        "PASS": 1
+      },
+      "T6@faulty": {
+        "PASS": 1
+      },
+      "T6@mutated": {
+        "PASS": 1
+      },
+      "T7@clean": {
+        "PASS": 1
+      },
+      "T7@faulty": {
+        "PASS": 1
+      },
+      "T7@mutated": {
+        "PASS": 1
+      },
+      "T8@clean": {
+        "PASS": 1
+      },
+      "T8@faulty": {
+        "PASS": 1
+      },
+      "T8@mutated": {
+        "PASS": 1
+      },
+      "T9@clean": {
+        "DEFECT": 1
+      },
+      "T9@faulty": {
+        "DEFECT": 1
+      },
+      "T9@mutated": {
+        "DEFECT": 1
+      }
+    },
+    "no_verifier": {
+      "T10@clean": {
+        "PASS": 1
+      },
+      "T10@faulty": {
+        "PASS": 1
+      },
+      "T10@mutated": {
+        "PASS": 1
+      },
+      "T1@clean": {
+        "PASS": 1
+      },
+      "T1@faulty": {
+        "PASS": 1
+      },
+      "T1@mutated": {
+        "PASS": 1
+      },
+      "T2@clean": {
+        "PASS": 1
+      },
+      "T2@faulty": {
+        "PASS": 1
+      },
+      "T2@mutated": {
+        "PASS": 1
+      },
+      "T3@clean": {
+        "PASS": 1
+      },
+      "T3@faulty": {
+        "DEFECT": 1
+      },
+      "T3@mutated": {
+        "PASS": 1
+      },
+      "T4@clean": {
+        "PASS": 1
+      },
+      "T4@faulty": {
+        "PASS": 1
+      },
+      "T4@mutated": {
+        "PASS": 1
+      },
+      "T5@clean": {
+        "PASS": 1
+      },
+      "T5@faulty": {
+        "PASS": 1
+      },
+      "T5@mutated": {
+        "PASS": 1
+      },
+      "T6@clean": {
+        "PASS": 1
+      },
+      "T6@faulty": {
+        "PASS": 1
+      },
+      "T6@mutated": {
+        "PASS": 1
+      },
+      "T7@clean": {
+        "PASS": 1
+      },
+      "T7@faulty": {
+        "PASS": 1
+      },
+      "T7@mutated": {
+        "PASS": 1
+      },
+      "T8@clean": {
+        "PASS": 1
+      },
+      "T8@faulty": {
+        "PASS": 1
+      },
+      "T8@mutated": {
+        "PASS": 1
+      },
+      "T9@clean": {
+        "DEFECT": 1
+      },
+      "T9@faulty": {
+        "DEFECT": 1
+      },
+      "T9@mutated": {
+        "PASS": 1
+      }
+    },
+    "full": {
+      "T10@clean": {
+        "PASS": 1
+      },
+      "T10@faulty": {
+        "PASS": 1
+      },
+      "T10@mutated": {
+        "PASS": 1
+      },
+      "T1@clean": {
+        "PASS": 1
+      },
+      "T1@faulty": {
+        "PASS": 1
+      },
+      "T1@mutated": {
+        "PASS": 1
+      },
+      "T2@clean": {
+        "PASS": 1
+      },
+      "T2@faulty": {
+        "DEFECT": 1
+      },
+      "T2@mutated": {
+        "PASS": 1
+      },
+      "T3@clean": {
+        "NOT_A_DEFECT": 1
+      },
+      "T3@faulty": {
+        "NOT_A_DEFECT": 1
+      },
+      "T3@mutated": {
+        "NOT_A_DEFECT": 1
+      },
+      "T4@clean": {
+        "PASS": 1
+      },
+      "T4@faulty": {
+        "PASS": 1
+      },
+      "T4@mutated": {
+        "PASS": 1
+      },
+      "T5@clean": {
+        "PASS": 1
+      },
+      "T5@faulty": {
+        "PASS": 1
+      },
+      "T5@mutated": {
+        "PASS": 1
+      },
+      "T6@clean": {
+        "PASS": 1
+      },
+      "T6@faulty": {
+        "PASS": 1
+      },
+      "T6@mutated": {
+        "PASS": 1
+      },
+      "T7@clean": {
+        "PASS": 1
+      },
+      "T7@faulty": {
+        "DEFECT": 1
+      },
+      "T7@mutated": {
+        "PASS": 1
+      },
+      "T8@clean": {
+        "PASS": 1
+      },
+      "T8@faulty": {
+        "PASS": 1
+      },
+      "T8@mutated": {
+        "PASS": 1
+      },
+      "T9@clean": {
+        "NOT_A_DEFECT": 1
+      },
+      "T9@faulty": {
+        "NOT_A_DEFECT": 1
+      },
+      "T9@mutated": {
+        "NOT_A_DEFECT": 1
+      }
+    }
+  },
+  "healing_threshold_sweep": {
+    "attempts": 40,
+    "points": [
+      {
+        "tau": 0.5,
+        "recovery_rate": 0.85,
+        "heal_precision": 0.85
+      },
+      {
+        "tau": 0.55,
+        "recovery_rate": 0.85,
+        "heal_precision": 0.9444444444444444
+      },
+      {
+        "tau": 0.6,
+        "recovery_rate": 0.85,
+        "heal_precision": 1.0
+      },
+      {
+        "tau": 0.65,
+        "recovery_rate": 0.85,
+        "heal_precision": 1.0
+      },
+      {
+        "tau": 0.7,
+        "recovery_rate": 0.85,
+        "heal_precision": 1.0
+      },
+      {
+        "tau": 0.75,
+        "recovery_rate": 0.85,
+        "heal_precision": 1.0
+      },
+      {
+        "tau": 0.8,
+        "recovery_rate": 0.85,
+        "heal_precision": 1.0
+      },
+      {
+        "tau": 0.85,
+        "recovery_rate": 0.85,
+        "heal_precision": 1.0
+      },
+      {
+        "tau": 0.9,
+        "recovery_rate": 0.85,
+        "heal_precision": 1.0
+      },
+      {
+        "tau": 0.95,
+        "recovery_rate": 0.85,
+        "heal_precision": 1.0
+      }
+    ]
+  }
+}

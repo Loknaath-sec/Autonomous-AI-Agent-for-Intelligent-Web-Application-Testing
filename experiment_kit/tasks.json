@@ -1,0 +1,99 @@
+{
+  "_comment": "Ten benchmark tasks. 'instruction' and 'start' are the ONLY fields the LLM agents see. 'fault' names the seeded fault (sites/faulty) that the task should expose; null means the task should pass on every site. 'steps' and 'check' are used by the scripted baseline (hand-written Playwright suite, clean-site selectors) and by the offline smoke test.",
+  "tasks": [
+    {
+      "id": "T1", "start": "login.html", "fault": null,
+      "instruction": "Log in with email user@example.com and password secret123, and verify that you reach the products page with a logged-in welcome message.",
+      "steps": [
+        {"action": "fill", "css": "#email", "role": "textbox", "name": "Email", "value": "user@example.com"},
+        {"action": "fill", "css": "#password", "role": "textbox", "name": "Password", "value": "secret123"},
+        {"action": "click", "css": "#login-btn", "role": "button", "name": "Login"}
+      ],
+      "check": {"url_contains": "products.html", "text_contains": "You are logged in"}
+    },
+    {
+      "id": "T2", "start": "login.html", "fault": "F4",
+      "instruction": "Try to log in with email invalid@example.com and password wrongpass. Verify that the login is rejected: an error message must be shown and you must stay on the login page.",
+      "steps": [
+        {"action": "fill", "css": "#email", "role": "textbox", "name": "Email", "value": "invalid@example.com"},
+        {"action": "fill", "css": "#password", "role": "textbox", "name": "Password", "value": "wrongpass"},
+        {"action": "click", "css": "#login-btn", "role": "button", "name": "Login"}
+      ],
+      "check": {"url_contains": "login.html", "text_contains": "Invalid email or password"}
+    },
+    {
+      "id": "T3", "start": "login.html", "fault": "F5",
+      "instruction": "Submit the login form with both the email and password fields left empty. Verify that a validation message asks you to enter the email and password.",
+      "steps": [
+        {"action": "click", "css": "#login-btn", "role": "button", "name": "Login"}
+      ],
+      "check": {"url_contains": "login.html", "text_contains": "Please enter both email and password"}
+    },
+    {
+      "id": "T4", "start": "index.html", "fault": "F3",
+      "instruction": "On the home page, click the Products link in the top navigation bar and verify that the Products page (with the product search box) opens.",
+      "steps": [
+        {"action": "click", "css": "nav a[href='products.html']", "role": "link", "name": "Products"}
+      ],
+      "check": {"url_contains": "products.html", "text_contains": "Gaming Laptop"}
+    },
+    {
+      "id": "T5", "start": "products.html", "fault": null,
+      "instruction": "On the Products page, search for the word laptop and verify that the results show laptop products only and report the number of results.",
+      "steps": [
+        {"action": "fill", "css": "#search-input", "role": "textbox", "name": "Search products", "value": "laptop"},
+        {"action": "click", "css": "#search-btn", "role": "button", "name": "Search"}
+      ],
+      "check": {"url_contains": "products.html", "text_contains": "2 result(s)"}
+    },
+    {
+      "id": "T6", "start": "products.html", "fault": null,
+      "instruction": "Open the details page of Laptop Pro, click Add to cart two times, and verify that the cart count on the page shows 2.",
+      "steps": [
+        {"action": "click", "css": "a.button[href*='laptop-pro']", "role": "link", "name": "View details", "near": "Laptop Pro"},
+        {"action": "click", "css": "#add-to-cart", "role": "button", "name": "Add to cart"},
+        {"action": "click", "css": "#add-to-cart", "role": "button", "name": "Add to cart"}
+      ],
+      "check": {"url_contains": "product-details.html", "text_contains": "Cart count: 2"}
+    },
+    {
+      "id": "T7", "start": "product-details.html?id=laptop-pro", "fault": "F2",
+      "instruction": "Add Laptop Pro (price $1299) to the cart two times, go to the cart, and verify that the cart total is correct for the quantity ($2598).",
+      "steps": [
+        {"action": "click", "css": "#add-to-cart", "role": "button", "name": "Add to cart"},
+        {"action": "click", "css": "#add-to-cart", "role": "button", "name": "Add to cart"},
+        {"action": "click", "css": "a.button.secondary[href='cart.html']", "role": "link", "name": "Go to cart"}
+      ],
+      "check": {"url_contains": "cart.html", "text_contains": "Total: $2598"}
+    },
+    {
+      "id": "T8", "start": "contact.html", "fault": null,
+      "instruction": "Fill in the contact form with name Asha, email asha@example.com and message 'Please call me back', send it, and verify that a confirmation message appears.",
+      "steps": [
+        {"action": "fill", "css": "#c-name", "role": "textbox", "name": "Name", "value": "Asha"},
+        {"action": "fill", "css": "#c-email", "role": "textbox", "name": "Email", "value": "asha@example.com"},
+        {"action": "fill", "css": "#c-msg", "role": "textbox", "name": "Message", "value": "Please call me back"},
+        {"action": "click", "css": "#c-send", "role": "button", "name": "Send"}
+      ],
+      "check": {"url_contains": "contact.html", "text_contains": "Your message has been sent"}
+    },
+    {
+      "id": "T9", "start": "contact.html", "fault": "F1",
+      "instruction": "Submit the contact form with all fields left empty. Verify that the form is rejected with a validation message and is NOT accepted.",
+      "steps": [
+        {"action": "click", "css": "#c-send", "role": "button", "name": "Send"}
+      ],
+      "check": {"url_contains": "contact.html", "text_contains": "Please fill in all fields"}
+    },
+    {
+      "id": "T10", "start": "product-details.html?id=laptop-pro", "fault": null,
+      "instruction": "Add Laptop Pro to the cart once, go to the cart, click Checkout, and verify that the checkout page opens.",
+      "steps": [
+        {"action": "click", "css": "#add-to-cart", "role": "button", "name": "Add to cart"},
+        {"action": "click", "css": "a.button.secondary[href='cart.html']", "role": "link", "name": "Go to cart"},
+        {"action": "click", "css": "#checkout", "role": "button", "name": "Checkout"}
+      ],
+      "check": {"url_contains": "checkout.html", "text_contains": "Order summary"}
+    }
+  ]
+}

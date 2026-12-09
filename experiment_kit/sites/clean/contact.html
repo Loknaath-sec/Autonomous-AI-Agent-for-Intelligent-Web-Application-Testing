@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Contact</title>
+<style>
+body { font-family: Arial, sans-serif; margin: 0; background: #f8fafc; color: #0f172a; }
+nav { display: flex; justify-content: space-between; padding: 20px 40px; background: #0f172a; color: white; }
+nav a { color: white; margin: 0 10px; text-decoration: none; }
+.container { max-width: 1000px; margin: 30px auto; padding: 24px; background: white; border-radius: 12px; }
+.button { display: inline-block; background: #06b6d4; color: black; padding: 10px 18px; border-radius: 8px; border: none; text-decoration: none; cursor: pointer; }
+.button.secondary { background: #e2e8f0; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.product { border: 1px solid #e2e8f0; padding: 20px; border-radius: 10px; }
+.status { min-height: 20px; color: #b91c1c; }
+.ok { color: #166534; }
+form { display: grid; gap: 12px; max-width: 420px; }
+input, textarea { padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; }
+</style>
+</head>
+<body>
+<nav>
+  <div><strong>DemoStore</strong></div>
+  <div>
+    <a href="index.html" data-gt="nav-home">Home</a>
+    <a href="login.html" data-gt="nav-login">Login</a>
+    <a href="products.html" data-gt="nav-products">Products</a>
+    <a href="cart.html" data-gt="nav-cart">Cart</a>
+    <a href="contact.html" data-gt="nav-contact">Contact</a>
+  </div>
+</nav>
+<div class="container">
+
+<h1>Contact us</h1>
+<form id="contact-form">
+  <label><div>Name</div><input id="c-name" type="text" placeholder="Your name" data-gt="contact-name" /></label>
+  <label><div>Email</div><input id="c-email" type="email" placeholder="your@email.com" data-gt="contact-email" /></label>
+  <label><div>Message</div><textarea id="c-msg" rows="4" placeholder="How can we help?" data-gt="contact-msg"></textarea></label>
+  <button id="c-send" class="button" type="submit" data-gt="contact-send">Send</button>
+  <div id="c-status" class="status" role="status"></div>
+</form>
+</div>
+<script>
+
+document.getElementById('contact-form').addEventListener('submit', (event) => {
+  event.preventDefault();
+  const status = document.getElementById('c-status');
+  const name = document.getElementById('c-name').value.trim();
+  const email = document.getElementById('c-email').value.trim();
+  const msg = document.getElementById('c-msg').value.trim();
+  if (!name || !email || !msg) { /*F1*/
+    status.className = 'status';
+    status.textContent = 'Please fill in all fields.';
+    return;
+  }
+  status.className = 'status ok';
+  status.textContent = 'Thank you! Your message has been sent.';
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+Metric                                       Scripted   LLM single  No verifier     Proposed
+Task success rate                                0.64         0.84         0.96         0.84
+Defect precision                                 0.36         0.33         0.67         1.00
+Defect recall                                    1.00         0.40         0.40         0.40
+False-positive rate (lower is better)            0.64         0.67         0.33         0.00
+Selector recovery rate                           0.00           --         0.90         0.79
+LLM calls                                           0          210          151          240
